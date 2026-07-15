@@ -241,4 +241,8 @@ No hay capturas incluidas en el repositorio. Puedes agregarlas más adelante en 
 
 ## Autor
 
-Proyecto desarrollado como demostración de una aplicación web full stack.
+Sebastián Ventura
+
+ID: 1128066
+
+Materia: Desarrollo de Aplicaciones Web
