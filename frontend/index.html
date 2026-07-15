@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegacion principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Pulso</strong>
+          <span>Gestion diaria</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="mi-dia">Mi dia</button>
+        <button class="nav-item" data-view="todas">Todas</button>
+        <button class="nav-item" data-view="pendientes">Pendientes</button>
+        <button class="nav-item" data-view="completadas">Completadas</button>
+        <button class="nav-item" data-view="importantes">Importantes</button>
+        <button class="nav-item" data-view="categorias">Categorias</button>
+        <button class="nav-item" data-view="restaurar">Restaurar</button>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <h1>Pulso</h1>
+          <p id="view-title">Mi dia</p>
+        </div>
+        <button class="primary-action" id="new-task-button" type="button">Nueva tarea</button>
+      </header>
+
+      <section class="controls" aria-label="Filtros de tareas">
+        <div class="controls-title">
+          <h2>Filtros</h2>
+          <p>Busca por texto y ajusta la vista.</p>
+        </div>
+        <label class="search-field">
+          <span>Buscar</span>
+          <input id="search-input" type="search" placeholder="Titulo o descripcion">
+        </label>
+        <label>
+          <span>Prioridad</span>
+          <select id="priority-filter">
+            <option value="">Todas</option>
+            <option value="ALTA">Alta</option>
+            <option value="MEDIA">Media</option>
+            <option value="BAJA">Baja</option>
+          </select>
+        </label>
+        <label>
+          <span>Categoria</span>
+          <select id="category-filter">
+            <option value="">Todas</option>
+          </select>
+        </label>
+        <label>
+          <span>Orden</span>
+          <select id="order-filter">
+            <option value="fecha_limite">Fecha limite</option>
+            <option value="prioridad">Prioridad</option>
+            <option value="actualizacion">Actualizacion</option>
+            <option value="creacion">Creacion</option>
+          </select>
+        </label>
+        <label class="check-row">
+          <input id="overdue-filter" type="checkbox">
+          <span>Solo vencidas</span>
+        </label>
+      </section>
+
+      <section class="content-grid">
+        <aside class="editor-panel" id="editor-panel" aria-label="Editor de tarea">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Tarea</p>
+              <h2 id="task-form-title">Nueva tarea</h2>
+            </div>
+            <button class="ghost-button" id="clear-form-button" type="button">Limpiar</button>
+          </div>
+
+          <form id="task-form" class="stacked-form">
+            <input type="hidden" id="task-id">
+            <label>
+              <span>Titulo</span>
+              <input id="task-title" type="text" maxlength="150" required>
+            </label>
+            <label>
+              <span>Descripcion</span>
+              <textarea id="task-description" rows="4"></textarea>
+            </label>
+            <label>
+              <span>Prioridad</span>
+              <select id="task-priority">
+                <option value="BAJA">Baja</option>
+                <option value="MEDIA" selected>Media</option>
+                <option value="ALTA">Alta</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Fecha limite</span>
+                <input id="task-date" type="date">
+              </label>
+              <label>
+                <span>Categoria</span>
+                <select id="task-category">
+                  <option value="">Sin categoria</option>
+                </select>
+              </label>
+            </div>
+            <label class="check-row important-row">
+              <input id="task-important" type="checkbox">
+              <span>Marcar como importante</span>
+            </label>
+            <button class="primary-action full-width" type="submit">Guardar tarea</button>
+          </form>
+        </aside>
+
+        <div class="task-area">
+          <div id="notice-region" class="notice-region" aria-live="polite"></div>
+          <div id="view-content"></div>
+        </div>
+      </section>
+
+      <section class="summary-section" aria-labelledby="summary-title">
+        <div class="summary-heading">
+          <h2 id="summary-title">Resumen</h2>
+          <div class="progress-track" aria-label="Porcentaje completado">
+            <span id="summary-progress"></span>
+          </div>
+        </div>
+        <div class="status-grid" id="summary-cards" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Confirmar accion</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="ghost-button" id="confirm-cancel" type="button">Cancelar</button>
+        <button class="danger-button" id="confirm-accept" type="button">Desactivar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
