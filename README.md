@@ -98,7 +98,7 @@ Completar una tarea no la desactiva. La eliminación lógica cambia `activo` a `
 ### 1. Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/BanBalam/pulso-task-manager.git
 cd pulso-task-manager
 ```
 
