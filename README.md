@@ -102,7 +102,6 @@ git clone https://github.com/BanBalam/pulso-task-manager.git
 cd pulso-task-manager
 ```
 
-Sustituye `URL_DEL_REPOSITORIO` por la URL del repositorio publicado.
 
 ### 2. Crear la base de datos
 
